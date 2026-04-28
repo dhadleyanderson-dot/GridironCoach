@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+  color: #0a0a0a;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+@supports (padding: max(0px)) {
+  .safe-top { padding-top: max(env(safe-area-inset-top), 1rem); }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 1rem); }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-ink-100;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center font-medium transition active:scale-[0.98] select-none;
+  }
+  .btn-primary {
+    @apply btn bg-ink-900 text-white px-5 py-3 rounded-2xl hover:bg-ink-800;
+  }
+  .btn-secondary {
+    @apply btn bg-ink-100 text-ink-900 px-5 py-3 rounded-2xl hover:bg-ink-200;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:text-ink-900 px-3 py-2;
+  }
+  .chip {
+    @apply inline-flex items-center text-xs font-medium px-2.5 py-1 rounded-full bg-ink-100 text-ink-700;
+  }
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-wider text-ink-500 mb-2;
+  }
+}
